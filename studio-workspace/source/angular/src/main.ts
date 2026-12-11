@@ -1,4 +1,6 @@
-import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, signal } from '@angular/core';
+import {
+  afterNextRender, Component, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild,
+} from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import report from '../../shared/pilot-report.json';
 import { invoiceView } from '../../shared/invoice-view.mjs';
@@ -10,6 +12,7 @@ const embedded = window.parent !== window && new URLSearchParams(location.search
 @Component({
   selector: 'timbre-invoice',
   templateUrl: './panel.html',
+  styles: ['.result-heading { font: inherit; font-weight: 700; letter-spacing: normal; }'],
 })
 class InvoicePanel {
   readonly bookings = report.bookings;
@@ -17,22 +20,39 @@ class InvoicePanel {
   readonly simulated = signal(false);
   readonly view = computed(() => invoiceView(report, this.id(), this.simulated()));
   readonly nok = nok;
+  private readonly injector = inject(Injector);
+  private readonly comparison = viewChild<ElementRef<HTMLHeadingElement>>('comparison');
   private bridge?: ReturnType<typeof panelBridge>;
 
   constructor() {
     const component = inject<ElementRef<HTMLElement>>(ElementRef);
     afterNextRender(() => {
       const main = component.nativeElement.querySelector('main');
-      if (main) this.bridge = panelBridge(main, (id: string) => this.select(id, false));
+      if (main) this.bridge = panelBridge(main, (id: string) => this.select(id));
     });
     inject(DestroyRef).onDestroy(() => this.bridge?.close());
   }
 
-  select(id: string, announce = true) {
-    if (!this.bookings.some(row => row.booking_id === id)) return;
+  selectDirect(id: string, source: HTMLButtonElement) {
+    const moveFocus = document.activeElement === source;
+    if (!this.select(id)) return;
+    this.bridge?.select(id);
+    if (!moveFocus) return;
+
+    // The selection button leaves the DOM when the comparison renders.
+    afterNextRender({ write: () => {
+      const focused = document.activeElement;
+      if (this.id() === id && document.hasFocus() && (focused === source || focused === document.body)) {
+        this.comparison()?.nativeElement.focus();
+      }
+    } }, { injector: this.injector });
+  }
+
+  private select(id: string) {
+    if (!this.bookings.some(row => row.booking_id === id)) return false;
     if (this.id() !== id) this.simulated.set(false);
     this.id.set(id);
-    if (announce) this.bridge?.select(id);
+    return true;
   }
 }
 

@@ -3,7 +3,7 @@
   <p class="technology">Angular · recorded invoice export</p>
   @if (view(); as selected) {
     <div role="status" aria-atomic="true" class="state" [class.success]="selected.matched" [class.warn]="!selected.matched">
-      <strong>{{ selected.matched ? 'Matched · ' + nok(selected.booking.amount_minor) : 'Needs review · NOK 0.00 matched' }}</strong>
+      <h2 #comparison class="result-heading" tabindex="-1">{{ selected.matched ? 'Matched · ' + nok(selected.booking.amount_minor) : 'Needs review · NOK 0.00 matched' }}</h2>
       <p>{{ selected.matched ? 'Booking ID, customer, currency and amount agree.' :
         selected.issues.includes('amount_mismatch') ? 'The invoice amount differs from the recorded booking amount.' :
         'Check the booking and invoice identifiers and their amounts.' }}</p>
@@ -42,7 +42,7 @@
     <p class="prompt" role="status">Choose a booking in React, or use a recorded booking here.</p>
     <div class="choices" role="group" aria-label="Record to reconcile">
       @for (item of bookings; track item.booking_id) {
-        <button class="choice" type="button" (click)="select(item.booking_id)">
+        <button #choice class="choice" type="button" (click)="selectDirect(item.booking_id, choice)">
           <span>{{ item.room }} · {{ item.slot }}</span><span>{{ item.request_id }}</span>
         </button>
       }
