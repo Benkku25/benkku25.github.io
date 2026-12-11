@@ -1,6 +1,14 @@
 import {scale,renderSteel} from './steel.mjs';
 
 const pan=document.getElementById('pan');
+const art=pan.closest('figure');
+const phone=matchMedia('(max-width:720px)');
+function placeInstrument(){
+  const container=document.querySelector(phone.matches?'#sound':'.hero');
+  if(art.parentElement!==container)container.append(art);
+}
+placeInstrument();
+phone.addEventListener('change',placeInstrument);
 const player=document.getElementById('toggle');
 const allKeys=scale.map((pitch,index)=>{
   const key=document.createElement('button');
@@ -83,6 +91,8 @@ const size=Math.min(860, Math.max(360, Math.round(canvas.clientWidth*Math.min(de
 function paint(pixels) {
   canvas.width=canvas.height=size;
   canvas.getContext('2d')?.putImageData(new ImageData(pixels,size,size),0,0);
+  const mini=document.getElementById('mini-steel');
+  mini.getContext('2d')?.drawImage(canvas,0,0,mini.width,mini.height);
 }
 try {
   const worker=new Worker(new URL('./steel.mjs',import.meta.url), {type:'module'});

@@ -58,3 +58,13 @@ main .evidence aside p:last-child{color:#e3eae7}
 main .evidence aside .over{color:#edb796}
 main .intro>div,main .evidence>div,.logs>div,.method>*{min-width:0}
 @media(max-width:370px){fieldset label{font-size:12px;padding-inline:7px}}
+
+@media(max-width:850px){
+ main .evidence aside{grid-row:1;padding:20px 24px}
+ main .evidence aside h2{font-size:32px;margin:10px 0}
+ main .evidence aside p:last-child{font-size:15px;line-height:1.45}
+ main .intro{padding-block:27px;gap:16px}
+ main .intro h1{margin-top:13px}
+ main .intro>p{font-size:16px}
+ fieldset section{padding-top:20px}
+}

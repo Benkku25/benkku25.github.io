@@ -4,6 +4,8 @@ Technical Lead & Solutions Architect · Oslo, Norway · 12+ years in enterprise 
 
 [Enterprise work](https://simplyharbans.github.io/#work) · [Career](https://simplyharbans.github.io/#career) · [Banking outcomes](https://simplyharbans.github.io/#results) · [React and Angular workspace](https://simplyharbans.github.io/studio-workspace/) · [Run the studio desk](https://simplyharbans.github.io/#timbre) · [Download the runnable pilot](https://simplyharbans.github.io/Timbre.zip)
 
+[Printable CV](Harbans-Grewal-CV.pdf) · [Filter projects by technology](https://simplyharbans.github.io/#projects)
+
 ## Enterprise delivery
 
 I designed and use Software Delivery Intelligence, a multi-agent system for investigating defects, implementing changes and reviewing evidence. The site follows one investigation from a stale arrival time to a merged fix. My client work covers Wallenius Wilhelmsen, Widerøe / Norwegian and Storebrand / SPP Technology through Cognizant Norge, followed here by my earlier work at JPMorgan Chase in India.
@@ -37,7 +39,7 @@ Serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1` and vis
 
 The invoice checker is generated from the pure function in [reconcile.ts](https://github.com/SimplyHarbans/timbre-invoice-review/blob/bbfaf6371ae6f5a90f348952c841be46e2863776/reconcile.ts). Run `node sync-check.mjs ../timbre-invoice-review/reconcile.ts --check` to compare using Node 24.24. Remove the flag to regenerate and review the diff before committing. The report tests use the recorded service export as input.
 
-Run `python3 live.py` from the downloaded timbre-studio directory to drive a fresh shift from start through invoice registration. The download contains the pilot and selected checker sources from three public revisions identified by commit and Git blob in SOURCES.json. After extracting it, open START-HERE.md. All report data is fictional.
+Run `python3 live.py` from the downloaded timbre-studio directory to drive a fresh shift from start through invoice registration. The download contains the pilot and selected companion sources from eight public revisions identified by commit and Git blob in SOURCES.json. After extracting it, open START-HERE.md. All report data is fictional.
 
 ## What is a missed escalation worth?
 
