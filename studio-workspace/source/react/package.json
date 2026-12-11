@@ -1,0 +1,9 @@
+{
+  "name": "timbre-booking-panel",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "node build.mjs"},
+  "dependencies": {"react": "19.2.6", "react-dom": "19.2.6"},
+  "devDependencies": {"esbuild": "0.27.3"},
+  "engines": {"node": "^24.0.0"}
+}

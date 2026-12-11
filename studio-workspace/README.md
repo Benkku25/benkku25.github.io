@@ -1,0 +1,37 @@
+# Timbre Studio Workspace
+
+Open [the workspace](./index.html) from the website at `/studio-workspace/`. This section uses a recorded synthetic shift. The React panel displays the booking and a local planning comparison. The Angular panel reconciles the same booking against the exported invoice.
+
+## Run the published assets locally
+
+From the repository root, serve the static files.
+
+```sh
+python3 -m http.server 8088 --bind 127.0.0.1
+```
+
+Visit `http://127.0.0.1:8088/studio-workspace/`. Select **Cedar · 10:00** in React. Angular will show request **R-101**, the same booking ID and **NOK 540.00 matched**. Select **Add 1 øre** to compare the recorded NOK 540.00 booking with a copy of the invoice at NOK 540.01. The matched amount becomes NOK 0.00. **Restore original** returns the match. In React, the planning comparison flags Birch at 10:00 as occupied in the recorded report.
+
+The static shell links to both independent pages. If one bundle fails to start, the other stays usable. If React is unavailable, select the recorded booking directly in Angular. A panel restarted through **Retry** receives the shell’s current selection.
+
+## Rebuild independently
+
+Use Node 24 and npm. Each command pair can run independently from this repository root and needs only its own lockfile and the shared source directory.
+
+```sh
+(cd studio-workspace/source/react && npm ci && npm run build)
+(cd studio-workspace/source/angular && npm ci && npm run build)
+node --test studio-workspace/source/shared/workspace.test.mjs
+```
+
+- React 19 bundles with esbuild to `studio-workspace/booking/`. Angular 21 uses the Angular CLI application builder with ahead-of-time template compilation and emits to `studio-workspace/invoice/`.
+- The prebuilt assets are checked in. Pages needs no build step, npm registry, CDN, server API or external fonts to run the section. All browser paths are relative.
+- The shell embeds the two documents and relays a booking ID using `timbre.workspace.v1` messages. It checks the message origin and frame, then each panel resolves the ID against its own bundled copy of the same fixture. There are no cross-framework runtime imports. A panel failure does not block its peer.
+
+## Sources and scope
+
+- `source/shared/pilot-report.json` and `invoice.mjs` are unchanged copies from website revision [`d220c026`](https://github.com/SimplyHarbans/simplyharbans.github.io/tree/d220c026f4f1b74f6179383a94e2a01a7c1ea17f). The report SHA-256 is `2bf2c3960b1471b2938cf5b93fb07c2f3273767e8ce58fc602c46cd1438e1353`.
+- `source/shared/scheduling.mjs` is copied from the scheduling review [`25f91c7`](https://github.com/SimplyHarbans/reactjs-/blob/25f91c7358e6354e84e84d81141c28bcb785b72e/src/timbre-review.js). The preview uses its checks for supported rooms and times, unchanged offers and observed conflicts. It does not quote a new price or establish live availability.
+- Angular checks the entire export even when displaying one booking, so reused request or invoice IDs remain exceptions. The copy changes only the selected invoice amount. The fixture is a recorded shift with an invoice export. Agreement cannot establish invoice registration, payment, calendar authority or customer consent.
+
+[Desktop and phone verification](./evidence/README.md)
