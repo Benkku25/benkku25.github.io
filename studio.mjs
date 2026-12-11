@@ -89,7 +89,8 @@ function reconcileCopy(){
   try{
     const r=inspect(active,fault.value);
     get('billbox').dataset.status=r.status;
-    put('billphase',fault.value?'Modified copy · batch check':'Original invoices · batch check');
+    const scope=active.scope==='recovered_confirmation'?'recovered booking':'batch check';
+    put('billphase',(fault.value?'Modified copy':'Original export')+' · '+scope);
     put('verdict',r.status==='matched'?'Invoices match':r.status==='empty'?'Nothing to bill':'Hold for review');
     put('totals',[r.bookings+' booking'+(r.bookings===1?'':'s'),r.invoices+' invoice'+(r.invoices===1?'':'s'),
       'NOK '+(r.matched_minor/100).toFixed(2)+' matched'].join(' · '));
@@ -103,13 +104,36 @@ function reconcileCopy(){
 }
 function display(raw,source){
   active=readReport(raw);
-  const requests=[...new Set(active.events.map(row=>row.request_id))];
-  put('run-title',requests.length+' request'+(requests.length===1?'':'s')+' · '+active.events.length+' events');
-  put('report-origin',source+' Select a request to trace it. Billing checks cover the whole batch.');
-  choose.replaceChildren(...requests.map(id=>new Option(id,id)));
-  choose.disabled=false;fault.value='';fault.disabled=!active.invoices.length;
+  const recovered=active.scope==='recovered_confirmation';
+  get('request-menu').hidden=recovered;
+  get('trail').hidden=recovered;
+  if(recovered){
+    const booking=active.bookings[0];
+    const labels={
+      registered:'The register contains the original invoice.',
+      proposed:'The invoice was proposed but has not been registered.',
+      unavailable:'The invoice register was unavailable. Check with the coordinator.',
+      conflict:'The register reported a conflict. The coordinator must review it.'
+    };
+    put('run-title','Recovered confirmation');
+    put('report-origin','One booking from a restarted desk. '+labels[active.invoice_status]+
+      ' This export contains no shift history.');
+    put('queue',booking.room+' · '+booking.slot+' · '+booking.currency+' '+
+      (booking.amount_minor/100).toFixed(2)+' · Booking '+booking.booking_id);
+    choose.replaceChildren();
+    choose.disabled=true;
+    get('trail').replaceChildren();
+  }else{
+    const requests=[...new Set(active.events.map(row=>row.request_id))];
+    put('run-title',requests.length+' request'+(requests.length===1?'':'s')+' · '+active.events.length+' events');
+    put('report-origin',source+' Select a request to trace it. Billing checks cover the whole batch.');
+    choose.replaceChildren(...requests.map(id=>new Option(id,id)));
+    choose.disabled=false;
+    renderTrail();
+  }
+  fault.value='';fault.disabled=!active.invoices.length;
   get('undo').disabled=fault.disabled;
-  renderTrail();reconcileCopy();put('load-error','');
+  reconcileCopy();put('load-error','');
 }
 async function load(file){
   const run=++generation;

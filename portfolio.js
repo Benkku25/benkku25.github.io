@@ -1,60 +1,6 @@
 'use strict';
 const el=id=>document.getElementById(id);
 const set=(id,text)=>{el(id).textContent=text};
-const draw=el('traces');
-for(let k=0;k<102;k++){
-  const u=k/101, outline=[];
-  const a=2*Math.PI*u;
-  for(let i=0;i<=320;i++){
-    const t=i*Math.PI/160;
-    const r=153+37*Math.sin(3*t+a)+26*Math.cos(2*t-2*a)+18*Math.sin(4*t-3*a);
-    const x=r*Math.cos(t)+21*Math.sin(2*t+a);
-    const y=r*Math.sin(t)+14*Math.cos(3*t+a);
-    outline.push((i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2));
-  }
-  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-  path.setAttribute('fill','none');
-  path.setAttribute('stroke',k%29===0?'#ee6e22':'hsl('+Math.round(222+20*u)+',87%,'+Math.round(34+20*Math.cos(u*4)**2)+'%)');
-  path.setAttribute('stroke-width',k%29===0?'1.3':'.86');
-  path.setAttribute('stroke-opacity',k%29===0?'.96':'.75');
-  path.setAttribute('d',outline.join('')+'Z');
-  draw.appendChild(path);
-}
-let ctx,timer;
-function stopSound(){
-  clearTimeout(timer);
-  if(ctx){ctx.close().catch(()=>{});ctx=null}
-  el('toggle').setAttribute('aria-pressed','false');
-  el('harmonic').classList.remove('playing');
-  set('playtext','Play sound');
-}
-el('toggle').onclick=async()=>{
-  if(ctx){stopSound();return}
-  try {
-    const Engine=window.AudioContext||window.webkitAudioContext;
-    const current=ctx=new Engine();
-    await current.resume();
-    if(ctx!==current)return;
-    const start=ctx.currentTime+.025;
-    for(const [offset,pitch] of [[0,146.832],[.65,220],[1.75,293.665],[2.65,349.228],[4.1,440],[5,349.228],[6.25,261.626],[7.6,220],[8.25,146.832]]){
-      for(const [ratio,amplitude,decay] of [[1,.085,3.5],[2,.024,2.75],[3.01,.009,1.1],[4.025,.006,.5]]){
-        const osc=ctx.createOscillator(),level=ctx.createGain(),when=start+offset;
-        osc.frequency.value=pitch*ratio;
-        level.gain.setValueAtTime(0,when);
-        level.gain.linearRampToValueAtTime(amplitude,when+.015);
-        level.gain.exponentialRampToValueAtTime(.00001,when+decay);
-        osc.connect(level);level.connect(ctx.destination);
-        osc.start(when);osc.stop(when+decay+.01);
-      }
-    }
-    el('toggle').setAttribute('aria-pressed','true');
-    el('harmonic').classList.add('playing');
-    set('playtext','Stop sound');
-    set('tone','A study in D minor · 12 sec');
-    timer=setTimeout(stopSound,12000);
-  }catch{stopSound();set('tone','Audio unavailable in this browser.')}
-};
-window.addEventListener('pagehide',stopSound);
 const experiments=[...document.querySelectorAll('button[data-section]')];
 for(const tab of experiments){
   tab.setAttribute('aria-controls',tab.dataset.section);

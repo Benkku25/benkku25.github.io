@@ -2,10 +2,20 @@ import {reconcile} from './invoice.mjs';
 
 export function readReport(raw) {
   const report = JSON.parse(raw);
-  reconcile(report);
+  const result = reconcile(report);
   const {events, suggestions = []} = report;
   const id = value => typeof value === 'string' && /^[A-Z0-9-]{1,48}$/.test(value);
-  if (!events.length || events.length > 3000 ||
+  if (report.scope === 'recovered_confirmation') {
+    const registered = report.invoice_status === 'registered';
+    const statuses = ['registered', 'proposed', 'unavailable', 'conflict'];
+    if (report.bookings.length !== 1 || !id(report.bookings[0].request_id) ||
+        !statuses.includes(report.invoice_status) || events.length || 'metrics' in report ||
+        (registered ? result.status !== 'matched' : report.invoices.length !== 0)) {
+      throw Error('Inconsistent recovered confirmation.');
+    }
+    return report;
+  }
+  if ('scope' in report || 'invoice_status' in report || !events.length || events.length > 3000 ||
       events.some(event => !id(event?.request_id) || typeof event.type !== 'string') ||
       !Array.isArray(suggestions) || suggestions.some(row => !id(row?.request_id)
         || !['staff','booking','policy'].includes(row.queue))) {

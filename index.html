@@ -3,66 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fafaf7">
-<title>Harbans Singh Grewal · Software architecture and applied AI</title>
+<meta name="theme-color" content="#f7f5ef">
+<title>Harbans Singh Grewal · Forward deployed engineering &amp; applied AI</title>
 <link rel="canonical" href="https://simplyharbans.github.io/">
 <meta property="og:url" content="https://simplyharbans.github.io/">
-<meta property="og:title" content="Harbans Singh Grewal | Software architecture and applied AI">
+<meta property="og:title" content="Harbans Singh Grewal | Forward deployed engineering &amp; applied AI">
 <meta property="og:description" content="Selected engineering work and an interactive rehearsal studio demo from Oslo.">
 <meta property="og:type" content="website">
 <meta name="description" content="Oslo-based technical lead, solutions architect and musician. Explore my enterprise work and try Timbre, a booking reliability lab.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="main.css">
 <script src="portfolio.js" defer></script>
+<script src="handpan.js" type="module"></script>
 <script type="module" src="studio.mjs"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
 <header class="wrap">
-<a class="home" href="#main"><img alt="" src="mark.svg" width="36" height="36">Harbans Grewal</a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#timbre">Timbre</a><a href="#sound">Music</a><a class="gh" href="https://github.com/SimplyHarbans">GitHub</a></nav>
+  <a class="home" href="#main"><img alt="" src="mark.svg" width="38" height="38"><span>Harbans Grewal</span></a>
+  <nav aria-label="Main"><a href="#timbre">Timbre</a><a href="#work">Field notes</a><a href="#projects">Projects</a><a href="#sound">Music</a></nav>
+  <a class="gh" href="https://github.com/SimplyHarbans">GitHub <span aria-hidden="true">↗</span></a>
 </header>
 <main id="main">
-<section class="hero wrap" aria-labelledby="name">
-<div class="bio">
-<p class="over">Technical lead &amp; solutions architect</p>
-<h1 id="name">Harbans Singh<br><em>Grewal.</em></h1>
-<p class="intro">I work alongside customers to understand where a process breaks, build the software and stay through release. My focus is forward deployed engineering, enterprise integration and applied AI.</p>
-<div class="cta"><a class="primary" href="#timbre">Run the studio desk</a><a href="#work">Explore my work</a></div>
-</div>
-<figure class="art">
-<svg id="harmonic" viewBox="0 0 550 510" role="img" aria-label="An original blue harmonic drawing made of overlapping fine curves">
-<g transform="translate(275 255)"><g id="traces"></g></g>
-</svg>
-<figcaption><button type="button" class="listen" id="toggle" aria-pressed="false"><span aria-hidden="true" class="play"></span><span id="playtext">Play sound</span></button><span id="tone" aria-live="polite">A study in D minor · 12 sec</span></figcaption>
-</figure>
-</section>
-<div class="facts wrap">
-<div><span class="small">Location</span><strong>Oslo, Norway · Open to travel</strong></div>
-<div><span class="small">Experience</span><strong>12+ years in software engineering</strong></div>
-<div><span class="small">Core tools</span><strong>Java, Python, TypeScript, Azure &amp; AWS</strong></div>
-</div>
-<section class="wrap chapter" id="work">
-<div class="aside"><p class="over">Selected work</p><p class="muted">Logistics, aviation, insurance and banking</p></div>
-<div>
-<h2>When is a change ready to ship?</h2>
-<p class="lead">I built and use Software Delivery Intelligence to help me investigate defects and evaluate changes in enterprise software.</p>
-<p>As technical lead, I work with planners, product owners and engineers from the first conversation through release. AI helps with investigation and implementation. I decide what evidence is sufficient and bring unresolved business decisions to the people who own them.</p>
-<div class="stories">
-<details open><summary>Logistics <span>A stale arrival time</span></summary><p>The source data was correct, yet the last record in a batch showed an old value. I directed an AI-assisted investigation that reproduced a timing issue between a pending write and a database read. I reviewed a test that failed before the change and passed afterwards, checked the database comparison and raised the pull request. The team merged the fix.</p></details>
-<details><summary>Planning <span>Defining availability</span></summary><p>I led the work to define a shared forecast with planners and engineers. We found a rule that could count equipment before it was available. I took that decision back to the business owners, who needed to agree on the definition before we encoded it.</p></details>
-<details><summary>Aviation <span>Modernising airline middleware</span></summary><p>I led a Java 8 to 21 and Spring Boot 2 to 3 migration across airline middleware. It involved identity, data access and release engineering as well as code. I introduced reusable delivery pipelines and helped the team connect tests to traces across services.</p></details>
-<details><summary>Insurance <span>Bridging messaging platforms</span></summary><p>I built a Java relay between IBM MQ and Azure Service Bus and the pipeline that deployed it. I also wrote a Python utility that transferred build artifacts in dependency order so independent uploads could proceed in parallel.</p></details>
-<details><summary>Banking <span>Coordinating six teams</span></summary><p>I secured support from architecture, operations and finance for an infrastructure upgrade and coordinated the migration across six teams. Deployment time fell from 45 minutes to 10.</p></details>
-</div>
-</div>
-</section>
-<section class="night" id="timbre">
-<div class="wrap">
-<div class="labintro">
-<div><p class="over">Forward deployed engineering · Studio pilot</p><h2>Timbre</h2></div>
-<p class="lead">Two bands want the same room. The replacement costs NOK 210 more. The server stops just as the musician says yes.</p>
-</div>
+  <section class="hero wrap" aria-labelledby="name">
+    <div class="bio">
+      <p class="over"><span class="location"></span> Oslo, Norway <span class="sep">/</span> Available for travel</p>
+      <h1 id="name">Harbans<br>Singh <em>Grewal</em></h1>
+      <p class="role">Technical lead &amp; solutions architect</p>
+      <p class="intro">I work alongside customers to find where a process breaks and build software they can run. My focus is forward deployed engineering, enterprise integration and applied AI.</p>
+      <div class="cta"><a class="primary" href="#timbre">Try Timbre <span aria-hidden="true">↓</span></a><a href="#work">Read field notes</a></div>
+    </div>
+    <figure class="art" aria-label="A playable nine-note handpan in D Kurd">
+      <div class="instrument">
+        <div class="plate" aria-hidden="true"><span class="stamp">D3</span><span class="stamp">A4</span></div>
+        <div id="pan" role="group" aria-label="Select a tone field to hear its note"><canvas id="steel" aria-hidden="true"></canvas></div>
+      </div>
+      <figcaption><button type="button" id="toggle" aria-pressed="false"><span aria-hidden="true" class="play"></span><span id="playtext">Play study</span></button>
+      <span class="signal" aria-hidden="true"></span>
+      <span id="tone" aria-live="polite">D Kurd · 12 sec</span></figcaption>
+    </figure>
+  </section>
+  <div class="wrap facts">
+    <div><span class="small">Experience</span><strong>12+ years in engineering</strong></div>
+    <div><span class="small">Industries</span><strong>Logistics, aviation, insurance &amp; banking</strong></div>
+    <div><span class="small">Core tools</span><strong>Java, Python, TypeScript, Azure &amp; AWS</strong></div>
+  </div>
+  <section class="night" id="timbre" aria-labelledby="timbre-title">
+  <div class="wrap">
+    <div class="labintro">
+      <div><p class="over">01 <span class="sep">/</span> Interactive case study</p><h2 id="timbre-title">Timbre</h2></div>
+      <div><h3>Did the booking go through?</h3>
+      <p>Two bands want the same room. The replacement costs NOK 210 more. The calendar goes silent just as the musician says yes.</p></div>
+    </div>
 <div class="console">
 <div class="steps" role="group" aria-label="Choose an experiment">
 <button data-section="booking" aria-pressed="true">Desk</button><button data-section="report" aria-pressed="false">Pilot report</button><button data-section="policy" aria-pressed="false">Policy</button><button data-section="language" aria-pressed="false">Language</button>
@@ -70,8 +62,8 @@
 <div id="booking" class="panel">
 <div>
 <p class="small">01 &nbsp; / &nbsp; Browser exercise</p>
-<h3>Run the front desk</h3>
-<p>Four musicians need step-free access at 10:00. Let another band take Birch, then try to confirm the original quote. You decide whether to accept the higher price.</p>
+<h3>At the studio desk</h3>
+<p>Four musicians need step-free access at 10:00. Let another band take Birch. Try the original approval. Would you accept the new price?</p>
 <ul id="rooms"><li>Juniper <span>Stairs · NOK 220</span></li><li>Birch <span id="birch">Available · NOK 330</span></li><li>Cedar <span id="cedar">Available · NOK 540</span></li></ul>
 <button class="reset" id="inspect">Inspect the recorded service run →</button>
 </div>
@@ -87,7 +79,7 @@
 <p class="small">02 &nbsp; / &nbsp; Python + SQLite</p>
 <h3 id="run-title">Inspect a recorded run</h3>
 <p id="report-origin">Loading the recorded pilot…</p>
-<label for="request">Follow a request</label><select id="request" disabled></select>
+<div id="request-menu"><label for="request">Follow a request</label><select id="request" disabled></select></div>
 <p id="queue"></p>
 <ol id="trail" aria-label="Request history"></ol>
 </div>
@@ -97,13 +89,13 @@
 <p id="totals"></p><p class="refs" id="issues"></p></div>
 <label for="fault">Change a copy of the first invoice</label>
 <select id="fault" disabled><option value="">Use original invoices</option><option value="duplicate">Add a duplicate</option><option value="amount">Increase by one øre</option><option value="missing">Remove the invoice</option></select>
-<div class="actions"><button id="undo" class="secondary">Restore invoices</button><a href="pilot-report.json" download>Save sample JSON</a></div>
+<div class="actions"><button id="undo" class="secondary">Restore invoices</button><a href="pilot-report.json" download>Save recorded example</a></div>
 <hr>
 <h4>Inspect your own run</h4>
 <p>In the <a href="Timbre.zip" download>pilot download</a>, open <code>timbre-studio</code> and run</p>
 <pre>python3 live.py</pre>
-<p>Open the address it prints. After your shift, save the report and select it below.</p>
-<label for="load">Choose a fictional pilot report · local only</label>
+<p>Open the address it prints. Choose a saved shift report or a recovered confirmation. The latter checks a single booking against the register.</p>
+<label for="load">Choose a synthetic shift or recovery report · local only</label>
 <input id="load" type="file" accept=".json,application/json">
 <p role="alert" id="load-error"></p>
 <button id="restore" class="reset">Reload the recorded example</button>
@@ -125,28 +117,71 @@
 </div>
 <p class="disclaimer">The desk saves fictional bookings on this device until reset. The pilot report comes from a separate Python service run. Files you open stay in this tab. No real reservations, payments or live AI calls.</p>
 </div>
-<div class="pilot-run">
-<div><p class="over">Full pilot · Python 3.11+</p><h3>Run the service yourself</h3><p>Download and unzip the project. From <code>timbre-studio</code>, run <code>python3 live.py</code> and open the address it prints. Approve two offers, watch the calendar recover and try to register the same invoice twice.</p></div>
-<a href="Timbre.zip" download class="primary">Download the full pilot ↓</a>
+    <div class="pilot-run">
+      <div><p class="over">Local pilot <span class="sep">/</span> Python 3.11+</p><h3>Put the service under pressure.</h3><p>Unzip the pilot and run <code>python3 live.py</code> inside <code>timbre-studio</code>. Open the printed link. Approve both offers, recover the booking after the calendar stops and try registering the original invoice twice.</p></div>
+      <a href="Timbre.zip" download class="primary">Download the pilot <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="evidence">
+      <div><h3>Why a retry is safe</h3><p>The Python calendar commits the reservation and its receipt together. If the reply goes missing, the desk can recover the original ID. A separate register checks customer, currency and amount before accepting the invoice.</p>
+      <a href="https://github.com/SimplyHarbans/timbre-studio/blob/main/verify_shift.py">Cross-project test ↗</a></div>
+      <div><h3>Why the model only advises</h3><p>The offline classifier matched 29 of 36 synthetic English and Norwegian enquiries. Four requests needing staff went to booking, including a duplicate charge. The classifier runs after processing and cannot book a room.</p>
+      <a href="https://github.com/SimplyHarbans/timbre-studio/tree/main/routing">Review the errors ↗</a></div>
+    </div>
+    <div class="download">
+      <a href="https://github.com/SimplyHarbans/timbre-studio">Timbre on GitHub ↗</a>
+      <a href="https://github.com/SimplyHarbans/timbre-studio/blob/main/PILOT.md">Operator guide ↗</a>
+      <a href="https://github.com/SimplyHarbans/timbre-invoice-review/blob/main/reconcile.ts">TypeScript invoice check ↗</a>
+    </div>
+  </div>
+  </section>
+  <section class="wrap chapter" id="work" aria-labelledby="notes-title">
+    <div class="aside"><p class="over">02 <span class="sep">/</span> Field notes</p></div>
+    <div>
+      <h2 id="notes-title">When is a change<br>ready to <em>ship?</em></h2>
+      <p class="lead">My work starts with the person who has to live with the decision.</p>
+      <p>I built Software Delivery Intelligence to help investigate defects and assess changes across enterprise systems. I review what the evidence supports and take unresolved business rules back to the people who own them.</p>
+<div class="stories">
+<details open><summary>Logistics <span>A stale arrival time</span></summary><p>The source data was correct, yet the last record in a batch showed an old value. I directed an AI-assisted investigation that reproduced a timing issue between a pending write and a database read. I reviewed a test that failed before the change and passed afterwards, checked the database comparison and raised the pull request. The team merged the fix.</p></details>
+<details><summary>Planning <span>Defining availability</span></summary><p>I led the work to define a shared forecast with planners and engineers. We found a rule that could count equipment before it was available. I took that decision back to the business owners, who needed to agree on the definition before we encoded it.</p></details>
+<details><summary>Aviation <span>Modernising airline middleware</span></summary><p>I led a Java 8 to 21 and Spring Boot 2 to 3 migration across airline middleware. It involved identity, data access and release engineering as well as code. I introduced reusable delivery pipelines and helped the team connect tests to traces across services.</p></details>
+<details><summary>Insurance <span>Bridging messaging platforms</span></summary><p>I built a Java relay between IBM MQ and Azure Service Bus and the pipeline that deployed it. I also wrote a Python utility that transferred build artifacts in dependency order so independent uploads could proceed in parallel.</p></details>
+<details><summary>Banking <span>Coordinating six teams</span></summary><p>I secured support from architecture, operations and finance for an infrastructure upgrade and coordinated the migration across six teams. Deployment time fell from 45 minutes to 10.</p></details>
 </div>
-<div class="evidence">
-<div><h3>Can the band trust the receipt?</h3><p>The Python service stops after committing a reservation, before sending the reply. The desk restarts the service, looks up the receipt and retries the same request. The invoice register must still record the charge only once.</p></div>
-<div><h3>Where does the classifier fail?</h3><p>An offline model routed 29 of 36 synthetic English and Norwegian messages correctly. Four requests that needed staff went to booking, including a duplicate charge. The model runs after the shift so its mistakes cannot change a reservation.</p></div>
-</div>
-<div class="download">
-<a class="primary" href="https://github.com/SimplyHarbans/timbre-studio">View Timbre on GitHub</a>
-<a href="https://github.com/SimplyHarbans/timbre-studio/blob/main/verify_shift.py">Cross-project test</a>
-<span>Python 3.11+ and Node 24</span>
-</div>
-<p class="related">Follow the <a href="https://github.com/SimplyHarbans/timbre-studio/blob/main/PILOT.md">operator guide</a>, review the <a href="https://github.com/SimplyHarbans/timbre-studio/tree/main/routing">model errors</a> or inspect the <a href="https://github.com/SimplyHarbans/Angular2-/blob/main/reconcile.ts">TypeScript invoice check</a> used here.</p>
-<p class="related">Two more studio projects explore how a coordinator can <a href="https://github.com/SimplyHarbans/reactjs-">resolve a clash in React</a> and how <a href="https://github.com/SimplyHarbans/SpringSecurity-">Spring Security checks a second person’s approval</a> before a booking moves.</p>
 </div>
 </section>
-<section class="wrap chapter" id="sound">
-<div class="aside"><p class="over">Music</p></div><div><h2>The Arc of Remembering</h2><p class="lead">I play handpan and tongue drums. In my contemplative music I’m interested in the space after a note, when the overtones are still audible and the next sound could wait.</p>
-<p>The study at the top of this page is a small experiment in that idea. Your browser synthesises the notes as you listen.</p><div class="cta"><a href="#main">Return to the sound study</a></div></div>
-</section>
+  <section class="wrap catalog" id="projects" aria-labelledby="proj-title">
+    <p class="over">03 <span class="sep">/</span> Project index</p>
+    <h2 id="proj-title">Inside the <em>code.</em></h2>
+    <div class="group"><h3>One shared booking report</h3><p>Timbre and two independent checkers exchange the same synthetic data.</p></div>
+    <ul>
+      <li><a href="https://github.com/SimplyHarbans/timbre-studio"><strong>Booking recovery</strong><span>Approve a replacement room, recover a lost reply and reconcile an invoice.</span><small>Python · SQLite</small><b aria-hidden="true">↗</b></a></li>
+      <li><a href="https://github.com/SimplyHarbans/timbre-invoice-review"><strong>Invoice reconciliation</strong><span>Check whether each booking has exactly one matching invoice.</span><small>TypeScript</small><b aria-hidden="true">↗</b></a></li>
+      <li><a href="https://github.com/SimplyHarbans/timbre-acceptance"><strong>Independent acceptance</strong><span>See which checks can still run when another check fails.</span><small>Python</small><b aria-hidden="true">↗</b></a></li>
+    </ul>
+    <div class="group"><h3>Schedule changes</h3><p>Two offline examples share a proposed move. They leave the Timbre calendar untouched.</p></div>
+    <ul>
+      <li><a href="https://github.com/SimplyHarbans/studio-schedule-review"><strong>Schedule review</strong><span>Propose a room change without displacing another band by mistake.</span><small>React</small><b aria-hidden="true">↗</b></a></li>
+      <li><a href="https://github.com/SimplyHarbans/studio-schedule-approvals"><strong>Schedule approval</strong><span>Require a second person to approve the exact proposed move.</span><small>Java · Spring</small><b aria-hidden="true">↗</b></a></li>
+    </ul>
+    <div class="group"><h3>Independent studies</h3><p>Four smaller experiments in timing, geometry and measurement.</p></div>
+    <ul>
+      <li><a href="https://github.com/SimplyHarbans/room-conflict-checker"><strong>Calendar conflicts</strong><span>Allow adjoining sessions and identify the rows that overlap.</span><small>Java</small><b aria-hidden="true">↗</b></a></li>
+      <li><a href="https://github.com/SimplyHarbans/room-availability-cache"><strong>Availability under delay</strong><span>Keep a slow response from advertising a room that was just taken.</span><small>JavaScript</small><b aria-hidden="true">↗</b></a></li>
+      <li><a href="https://github.com/SimplyHarbans/room-outline-validator"><strong>Room outlines</strong><span>Catch a self-intersecting floor plan before drawing a room.</span><small>Java</small><b aria-hidden="true">↗</b></a></li>
+      <li><a href="https://github.com/SimplyHarbans/submission-outcomes"><strong>Counting distinct outcomes</strong><span>Compare successful attempts with the number of tasks finished.</span><small>Spring · React</small><b aria-hidden="true">↗</b></a></li>
+    </ul>
+  </section>
+  <section class="wrap chapter" id="sound" aria-labelledby="sound-title">
+    <div class="aside"><p class="over">04 <span class="sep">/</span> Music</p></div>
+    <div><h2 id="sound-title">The Arc of<br><em>Remembering</em></h2>
+      <p class="lead">I play handpan and tongue drums. I’m interested in the space after a note, when the overtones are still audible and the next sound could wait.</p>
+      <p>I made a small study in D Kurd for this page. Your browser synthesises each note. Play the piece or touch the nine tone fields to find your own sequence.</p>
+      <div class="cta"><a class="primary" href="#pan">Play the handpan <span aria-hidden="true">↑</span></a></div>
+    </div>
+  </section>
 </main>
-<footer class="wrap"><strong>Harbans Singh Grewal</strong><a href="https://github.com/SimplyHarbans">github.com/SimplyHarbans</a></footer>
+<footer class="wrap">
+  <strong>Harbans Singh Grewal</strong><a href="https://github.com/SimplyHarbans">github.com/SimplyHarbans ↗</a><a href="#main">Back to top ↑</a>
+</footer>
 </body>
 </html>
