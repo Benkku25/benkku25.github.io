@@ -16,4 +16,4 @@ Serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1` and vis
 
 The invoice checker is generated from the pure function in [reconcile.ts](https://github.com/SimplyHarbans/Angular2-/blob/bbfaf6371ae6f5a90f348952c841be46e2863776/reconcile.ts). Run `node sync-check.mjs ../Angular2-/reconcile.ts --check` to compare using Node 24.24. Remove the flag to regenerate and review the diff before committing. The browser tests use the real export as input.
 
-The download contains the pilot and selected checker sources from three public revisions identified by commit and Git blob in SOURCES.json. After extracting it, open START-HERE.md. All report data is fictional.
+Run `python3 live.py` from the downloaded timbre-studio directory to drive a fresh shift from start through invoice registration. The download contains the pilot and selected checker sources from three public revisions identified by commit and Git blob in SOURCES.json. After extracting it, open START-HERE.md. All report data is fictional.

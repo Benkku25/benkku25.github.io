@@ -73,7 +73,7 @@
 <h3>Run the front desk</h3>
 <p>Four musicians need step-free access at 10:00. Let another band take Birch, then try to confirm the original quote. You decide whether to accept the higher price.</p>
 <ul id="rooms"><li>Juniper <span>Stairs · NOK 220</span></li><li>Birch <span id="birch">Available · NOK 330</span></li><li>Cedar <span id="cedar">Available · NOK 540</span></li></ul>
-<button class="reset" id="inspect">Inspect the separate Python run →</button>
+<button class="reset" id="inspect">Inspect the recorded service run →</button>
 </div>
 <div class="receipt">
 <div role="status" aria-atomic="true"><span class="small" id="phase">Opening the local calendar</span><h3 id="offer">Checking the desk…</h3><p id="decision">This exercise requires browser storage.</p>
@@ -100,8 +100,9 @@
 <div class="actions"><button id="undo" class="secondary">Restore invoices</button><a href="pilot-report.json" download>Save sample JSON</a></div>
 <hr>
 <h4>Inspect your own run</h4>
-<p>In the <a href="Timbre.zip" download>source download</a>, open <code>timbre-studio</code> and run</p>
-<pre>python3 pilot.py --out shift.json</pre>
+<p>In the <a href="Timbre.zip" download>pilot download</a>, open <code>timbre-studio</code> and run</p>
+<pre>python3 live.py</pre>
+<p>Open the address it prints. After your shift, save the report and select it below.</p>
 <label for="load">Choose a fictional pilot report · local only</label>
 <input id="load" type="file" accept=".json,application/json">
 <p role="alert" id="load-error"></p>
@@ -124,14 +125,18 @@
 </div>
 <p class="disclaimer">The desk saves fictional bookings on this device until reset. The pilot report comes from a separate Python service run. Files you open stay in this tab. No real reservations, payments or live AI calls.</p>
 </div>
+<div class="pilot-run">
+<div><p class="over">Full pilot · Python 3.11+</p><h3>Run the service yourself</h3><p>Download and unzip the project. From <code>timbre-studio</code>, run <code>python3 live.py</code> and open the address it prints. Approve two offers, watch the calendar recover and try to register the same invoice twice.</p></div>
+<a href="Timbre.zip" download class="primary">Download the full pilot ↓</a>
+</div>
 <div class="evidence">
 <div><h3>Can the band trust the receipt?</h3><p>The Python service stops after committing a reservation, before sending the reply. The desk restarts the service, looks up the receipt and retries the same request. The invoice register must still record the charge only once.</p></div>
 <div><h3>Where does the classifier fail?</h3><p>An offline model routed 29 of 36 synthetic English and Norwegian messages correctly. Four requests that needed staff went to booking, including a duplicate charge. The model runs after the shift so its mistakes cannot change a reservation.</p></div>
 </div>
 <div class="download">
 <a class="primary" href="https://github.com/SimplyHarbans/timbre-studio">View Timbre on GitHub</a>
-<a href="Timbre.zip" download>Download pilot and checks</a>
-<span>Python 3.11+ · Node 24 for the independent billing check</span>
+<a href="https://github.com/SimplyHarbans/timbre-studio/blob/main/verify_shift.py">Cross-project test</a>
+<span>Python 3.11+ and Node 24</span>
 </div>
 <p class="related">Follow the <a href="https://github.com/SimplyHarbans/timbre-studio/blob/main/PILOT.md">operator guide</a>, review the <a href="https://github.com/SimplyHarbans/timbre-studio/tree/main/routing">model errors</a> or inspect the <a href="https://github.com/SimplyHarbans/Angular2-/blob/main/reconcile.ts">TypeScript invoice check</a> used here.</p>
 <p class="related">Two more studio projects explore how a coordinator can <a href="https://github.com/SimplyHarbans/reactjs-">resolve a clash in React</a> and how <a href="https://github.com/SimplyHarbans/SpringSecurity-">Spring Security checks a second person’s approval</a> before a booking moves.</p>

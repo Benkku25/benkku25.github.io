@@ -115,3 +115,11 @@ footer{padding-block:32px;gap:8px;font-size:15px;border-bottom:0;border-top:1px 
 #report code{font-size:.9em}
 #rooms li span{text-align:right}
 @media(max-width:490px){.steps button{font-size:clamp(12px,3.5vw,14px);padding-block:17px}.steps{gap:5px}.receipt{padding:17px}.panel select{padding-left:10px}.panel .small{font-size:11px}}
+
+.pilot-run{display:flex;align-items:center;justify-content:space-between;gap:24px 42px;padding:0 0 36px;margin-bottom:38px;border-bottom:1px solid #364364;flex-wrap:wrap}
+.pilot-run>div{flex:1 1 540px}
+.pilot-run h3{margin-top:9px}
+.pilot-run p:not(.over){color:#c2cbdf;max-width:73ch}
+.pilot-run code{color:white;font-size:.91em;white-space:nowrap}
+.pilot-run .primary{background:#e3eaff;color:#14213c}
+.pilot-run .primary:hover{background:white;color:var(--blue)}
