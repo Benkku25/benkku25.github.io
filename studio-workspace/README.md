@@ -12,6 +12,8 @@ python3 -m http.server 8088 --bind 127.0.0.1
 
 Visit `http://127.0.0.1:8088/studio-workspace/`. Select **Cedar · 10:00** in React. Angular will show request **R-101**, the same booking ID and **NOK 540.00 matched**. Select **Add 1 øre** to compare the recorded NOK 540.00 booking with a copy of the invoice at NOK 540.01. The matched amount becomes NOK 0.00. **Restore original** returns the match. In React, the planning comparison flags Birch at 10:00 as occupied in the recorded report.
 
+A match checks agreement within the export. Use [Would you release this change?](../decision-study/) to compare a case where both records match at NOK 330.00 even though the Cedar offer was approved at NOK 540.00.
+
 The static shell links to both independent pages. If one bundle fails to start, the other stays usable. If React is unavailable, select the recorded booking directly in Angular. A panel restarted through **Retry** receives the shell’s current selection.
 
 ## Rebuild independently

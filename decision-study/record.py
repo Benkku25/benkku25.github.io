@@ -115,8 +115,8 @@ def render(commits, rows):
 <title>Would you release this change? · Timbre · Harbans Singh Grewal</title>
 <meta name="description" content="Compare a booking and invoice against the approved quote. Three recorded runs show why a matching amount can still be wrong.">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../main.css">
-<link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="../main.css?v=b3f3dbd2f5">
+<link rel="stylesheet" href="study.css?v=1b31027684">
 </head>
 <body>
 <header class="wrap">
@@ -135,7 +135,7 @@ def render(commits, rows):
   <div class="method">
     <h2>Reproduce the result</h2>
     <div><p>Each run starts with the same sample. Only the booking or invoice amount changes. The approval history and event log stay intact. The Python check uses the expected prices for this specific scenario.</p>
-    <p>Download and extract <a href="../Timbre.zip" download>Timbre.zip</a>. Save <a href="record.py" download>record.py</a> beside the extracted Timbre folder. With Python 3.11+ and Node 24, run the command below to generate the comparison. Save <a href="study.css" download>study.css</a> alongside it for styling.</p>
+    <p>Download and extract <a href="../Timbre.zip?v=aaaf91c202" download>Timbre.zip</a>. Save <a href="record.py" download>record.py</a> beside the extracted Timbre folder. With Python 3.11+ and Node 24, run the command below to generate the comparison. Save <a href="study.css?v=1b31027684" download>study.css</a> alongside it for styling.</p>
     <code>python3 record.py Timbre</code>
     <p class="versions">Acceptance · {escape(commits[ACCEPT][:12])}<br>Invoice review · {escape(commits[REVIEW][:12])}</p></div>
   </div>
