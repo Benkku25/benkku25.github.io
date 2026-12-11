@@ -1,6 +1,20 @@
 # Harbans Singh Grewal
 
-[Portfolio](https://simplyharbans.github.io/) · [Run the studio desk](https://simplyharbans.github.io/#timbre) · [Download the runnable pilot](https://simplyharbans.github.io/Timbre.zip)
+Technical Lead & Solutions Architect · Oslo, Norway · 12+ years in enterprise software
+
+[Enterprise work](https://simplyharbans.github.io/#work) · [Measured results](https://simplyharbans.github.io/#results) · [Career](https://simplyharbans.github.io/#career) · [Run the studio desk](https://simplyharbans.github.io/#timbre) · [Download the runnable pilot](https://simplyharbans.github.io/Timbre.zip)
+
+## Enterprise delivery
+
+I designed and use Software Delivery Intelligence, a multi-agent system for investigating defects, implementing changes and reviewing evidence. The site follows one investigation from a stale arrival time to a merged fix. It also covers my engagements at Cognizant Norge and three results from JPMorgan Chase in India.
+
+| Work | Before | After |
+| --- | ---: | ---: |
+| Deployment across six teams | 45 minutes | 10 minutes |
+| Product onboarding with configurable reference data services | 3 months | 2 weeks |
+| Parallel processing of 10,000 records | 8 hours | 2 hours |
+
+## Timbre · a separate public engineering demonstration
 
 A rehearsal room was reserved, but the calendar stopped before the reply arrived. Timbre explores whether the desk can recover the original receipt without booking or invoicing twice.
 
@@ -21,3 +35,9 @@ Serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1` and vis
 The invoice checker is generated from the pure function in [reconcile.ts](https://github.com/SimplyHarbans/timbre-invoice-review/blob/bbfaf6371ae6f5a90f348952c841be46e2863776/reconcile.ts). Run `node sync-check.mjs ../timbre-invoice-review/reconcile.ts --check` to compare using Node 24.24. Remove the flag to regenerate and review the diff before committing. The report tests use the recorded service export as input.
 
 Run `python3 live.py` from the downloaded timbre-studio directory to drive a fresh shift from start through invoice registration. The download contains the pilot and selected checker sources from three public revisions identified by commit and Git blob in SOURCES.json. After extracting it, open START-HERE.md. All report data is fictional.
+
+## What is a missed escalation worth?
+
+The [routing comparison](https://simplyharbans.github.io/#routing-cost) uses the 24-message English and Norwegian challenge from [Timbre routing](https://github.com/SimplyHarbans/timbre-studio/tree/9cc794310463659ff36706b9cccfb8e71d88444a/routing). The slider changes the penalty per miss. The original recommendations and observed errors stay fixed. Run `python3 -B -m routing.review --json > /tmp/timbre-routing.json` in the studio checkout, then `ROUTING_REPORT=/tmp/timbre-routing.json node --test routing-cost.test.mjs` here to check the comparison against fresh output.
+
+The [Kotlin reviewer](https://github.com/SimplyHarbans/submission-outcomes/tree/main/kotlin-review) explains why a recovered receipt, a replayed command and the recorded booking represent just one reservation. It withholds that count when the evidence disagrees.
