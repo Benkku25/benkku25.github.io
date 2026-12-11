@@ -1,6 +1,16 @@
 # Timbre Studio Workspace
 
-Open [the workspace](./index.html) from the website at `/studio-workspace/`. This section uses a recorded synthetic shift. The React panel displays the booking and a local planning comparison. The Angular panel reconciles the same booking against the exported invoice.
+Open a case in the [booking desk](../desk/) to review your own synthetic booking, or visit the [workspace](./index.html) directly for a recorded shift.
+
+## Compare the desk's three amounts
+
+1. Reserve Cedar at NOK 540 and choose the billing scenario where both downstream rows report NOK 330.
+2. Open the desk’s workspace link. Confirm the booking and invoice IDs in React and Angular. The invoice and register agree, but the quote differs by NOK 210. Angular holds the invoice and counts NOK 0 matched.
+3. Correct the billing rows in the desk. Reopen the comparison and confirm the same IDs, now matched at NOK 540. Old links preserve the earlier snapshot.
+
+The desk appends a `#handoff=` URL fragment containing unpadded base64url UTF-8 JSON. The `?desk=1` marker keeps a truncated link from opening the recorded example. The shell and both standalone panels check the eight fields of `timbre.handoff.v1`, including the paired IDs, room price and integer amounts in øre. Each panel reads the same fragment independently. Invalid snapshots display an error. All three comparisons are read-only.
+
+The two-row checker compares the register and invoice. A separate comparison checks the approved amount. The snapshot carries no customer identity. The adapter uses one fixed synthetic customer for both rows, so this case cannot establish customer ownership. A link may persist in local history and can be edited. Use only fictional data. The signed-in desk owns its saved record.
 
 ## Run the published assets locally
 
@@ -23,12 +33,12 @@ Use Node 24 and npm. Each command pair can run independently from this repositor
 ```sh
 (cd studio-workspace/source/react && npm ci && npm run build)
 (cd studio-workspace/source/angular && npm ci && npm run build)
-node --test studio-workspace/source/shared/workspace.test.mjs
+node --test studio-workspace/source/shared/*.test.mjs
 ```
 
 - React 19 bundles with esbuild to `studio-workspace/booking/`. Angular 21 uses the Angular CLI application builder with ahead-of-time template compilation and emits to `studio-workspace/invoice/`.
 - The prebuilt assets are checked in. Pages needs no build step, npm registry, CDN, server API or external fonts to run the section. All browser paths are relative.
-- The shell embeds the two documents and relays a booking ID using `timbre.workspace.v1` messages. It checks the message origin and frame, then each panel resolves the ID against its own bundled copy of the same fixture. There are no cross-framework runtime imports. A panel failure does not block its peer.
+- For the recorded shift, the shell embeds the two documents and relays a booking ID using `timbre.workspace.v1` messages. It checks the message origin and frame, then each panel resolves the ID against its own bundled copy of the same fixture. There are no cross-framework runtime imports. A panel failure does not block its peer.
 
 ## Sources and scope
 
@@ -36,4 +46,4 @@ node --test studio-workspace/source/shared/workspace.test.mjs
 - `source/shared/scheduling.mjs` is copied from the scheduling review [`25f91c7`](https://github.com/SimplyHarbans/studio-schedule-review/blob/25f91c7358e6354e84e84d81141c28bcb785b72e/src/timbre-review.js). The preview uses its checks for supported rooms and times, unchanged offers and observed conflicts. It does not quote a new price or establish live availability.
 - Angular checks the entire export even when displaying one booking, so reused request or invoice IDs remain exceptions. The copy changes only the selected invoice amount. The fixture is a recorded shift with an invoice export. Agreement cannot establish invoice registration, payment, calendar authority or customer consent.
 
-[Desktop and phone verification](./evidence/README.md)
+[Recorded shift desktop and phone verification](./evidence/README.md)

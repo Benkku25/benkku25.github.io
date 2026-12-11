@@ -1,7 +1,7 @@
 {
   "name": "timbre-invoice-panel",
   "private": true,
-  "scripts": {"build": "ng build"},
+  "scripts": {"build": "ng build && node version-panel.mjs"},
   "dependencies": {
     "@angular/common": "21.2.27",
     "@angular/core": "21.2.27",

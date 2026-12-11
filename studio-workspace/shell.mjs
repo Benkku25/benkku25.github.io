@@ -1,6 +1,41 @@
 import { bookingId, CHANNEL, message } from './source/shared/protocol.mjs';
+import { readHandoff } from './source/shared/handoff.mjs';
 
-let selected;
+const desk = readHandoff(location.hash, new URLSearchParams(location.search).has('desk'));
+const fragment = desk.record ? location.hash : '';
+let selected = desk.record?.bookingId;
+
+// A fragment is a whole snapshot. A new one must replace both panels together.
+window.addEventListener('hashchange', () => {
+  if (desk.record || desk.error || !['', '#workspace', '#invoice-panel'].includes(location.hash)) {
+    location.reload();
+  }
+});
+if (desk.record || desk.error) {
+  document.querySelector('#return').hidden = false;
+  document.querySelector('.release-case').hidden = true;
+  document.querySelector('footer span').textContent = 'Unsigned synthetic snapshot';
+  const summary = document.querySelector('#summary');
+  if (desk.error) {
+    document.querySelector('.workspace').hidden = true;
+    summary.setAttribute('role', 'alert');
+    summary.textContent = 'This link is incomplete or invalid. Open the comparison again from the desk.';
+  } else {
+    summary.textContent = 'Booking ' + selected + ' · Read-only snapshot. Reopen from the desk after any correction.';
+  }
+  // Keep the snapshot in the URL when moving keyboard focus or using a skip link.
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const target = document.querySelector(link.hash);
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+    });
+  }
+} else {
+  document.querySelector('#summary').textContent = 'Trace a recorded rehearsal booking from the calendar to its invoice.';
+}
+
 const panels = [...document.querySelectorAll('[data-panel]')].map(region => ({
   region,
   path: region.dataset.panel,
@@ -30,7 +65,7 @@ function start(panel) {
 
   const frame = document.createElement('iframe');
   frame.title = panel.title;
-  frame.src = './' + panel.path + '/?embedded=1';
+  frame.src = './' + panel.path + '/?embedded=1' + (fragment ? '&desk=1' + fragment : '');
   panel.frame = frame;
   frame.addEventListener('load', () => {
     if (panel.frame === frame) send(panel, 'hello');
@@ -54,11 +89,11 @@ window.addEventListener('message', event => {
     clearTimeout(panel.timer);
     panel.region.classList.add('ready');
     panel.fallback.hidden = true;
-    if (selected) send(panel, 'selection', { id: selected });
+    if (!fragment && selected) send(panel, 'selection', { id: selected });
     updateJump();
   } else if (data.type === 'size' && Number.isInteger(data.height) && data.height >= 0) {
     panel.frame.style.height = Math.max(180, Math.min(3000, data.height + 2)) + 'px';
-  } else if (data.type === 'select' && panel.ready && bookingId(data.id)) {
+  } else if (!fragment && data.type === 'select' && panel.ready && bookingId(data.id)) {
     selected = data.id;
     updateJump();
     for (const peer of panels) {
@@ -68,6 +103,8 @@ window.addEventListener('message', event => {
 });
 
 for (const panel of panels) {
+  if (desk.error) break;
+  if (fragment) panel.region.querySelector('.standalone').href = './' + panel.path + '/?desk=1' + fragment;
   panel.retry.onclick = () => {
     start(panel);
     panel.region.querySelector('.standalone').focus();

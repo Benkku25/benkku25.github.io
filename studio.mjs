@@ -43,7 +43,7 @@ function paint(s, notice='') {
     button('Decline','decline','quiet');
   }else if(s.phase==='lost')button('Recover receipt','recover');
   else if(s.phase==='recovered')button('Retry confirmation','retry');
-  else button('Inspect the Python run',showReport);
+  else button('Open separate sample',showReport);
   get('reset').disabled=false;
 }
 async function update(action){

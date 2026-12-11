@@ -6,7 +6,10 @@ import report from '../../shared/pilot-report.json';
 import { invoiceView } from '../../shared/invoice-view.mjs';
 import { nok } from '../../shared/money.mjs';
 import { panelBridge } from '../../shared/protocol.mjs';
+import { readHandoff, compareHandoff } from '../../shared/handoff.mjs';
 
+const desk = readHandoff(location.hash, new URLSearchParams(location.search).has('desk'));
+window.addEventListener('hashchange', () => location.reload());
 const embedded = window.parent !== window && new URLSearchParams(location.search).get('embedded') === '1';
 
 @Component({
@@ -15,7 +18,10 @@ const embedded = window.parent !== window && new URLSearchParams(location.search
   styles: ['.result-heading { font: inherit; font-weight: 700; letter-spacing: normal; }'],
 })
 class InvoicePanel {
-  readonly bookings = report.bookings;
+  readonly desk = desk;
+  readonly embedded = embedded;
+  readonly comparisonResult = desk.record ? compareHandoff(desk.record) : null;
+  readonly bookings = desk.record || desk.error ? [] : report.bookings;
   readonly id = signal<string | null>(embedded ? null : (this.bookings[0]?.booking_id ?? null));
   readonly simulated = signal(false);
   readonly view = computed(() => invoiceView(report, this.id(), this.simulated()));

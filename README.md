@@ -2,7 +2,7 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway · 12+ years in enterprise software
 
-[Enterprise work](https://simplyharbans.github.io/#work) · [Career](https://simplyharbans.github.io/#career) · [Banking outcomes](https://simplyharbans.github.io/#results) · [React and Angular workspace](https://simplyharbans.github.io/studio-workspace/) · [Run the studio desk](https://simplyharbans.github.io/#timbre) · [Download the runnable pilot](https://simplyharbans.github.io/Timbre.zip)
+[Enterprise work](https://simplyharbans.github.io/#work) · [Career](https://simplyharbans.github.io/#career) · [Banking outcomes](https://simplyharbans.github.io/#results) · [React and Angular workspace](https://simplyharbans.github.io/studio-workspace/) · [Run the studio desk](https://simplyharbans.github.io/desk/) · [Download the runnable pilot](https://simplyharbans.github.io/Timbre.zip)
 
 [Printable CV](Harbans-Grewal-CV.pdf) · [Filter projects by technology](https://simplyharbans.github.io/#projects)
 
@@ -18,11 +18,17 @@ I designed and use Software Delivery Intelligence, a multi-agent system for inve
 | Product onboarding with configurable reference data services | 3 months | 2 weeks |
 | Parallel processing of 10,000 records | 8 hours | 2 hours |
 
-## Timbre · a separate public engineering demonstration
+## Timbre · a studio coordinator’s workflow
+
+[Open the desk](https://simplyharbans.github.io/desk/) · [Read the field brief](https://simplyharbans.github.io/desk/#field) · [Inspect the paired AI trial](https://simplyharbans.github.io/desk/#ai)
+
+The [desk](desk/) follows the same synthetic case from reviewed intake to a replacement offer, confirmation recovery, reconciliation and sign-off. It sends a read-only snapshot to both microfrontends. The [Spring Security and Spring AI service](https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake) includes its own copy of this desk behind a staff login. The [Python reviewer](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/case-review) checks a downloaded case independently.
+
+## Separate recordings and exercises
 
 A rehearsal room was reserved, but the calendar stopped before the reply arrived. Timbre explores whether the desk can recover the original receipt without booking or invoicing twice.
 
-- **[Studio workspace](studio-workspace/README.md)** runs independently built React 19 and Angular 21 microfrontends. The shell shares one booking selection. Each panel reads the same recorded export and can operate independently.
+- **[Studio workspace](studio-workspace/README.md)** runs independently built React 19 and Angular 21 microfrontends. The shell shares one booking selection. The bare route starts with a recorded export. A handoff from the desk replaces it with the current booking in both panels.
 - **Desk** runs a small browser implementation. Advance a competing booking, approve or decline the higher price and reload after the reply is withheld. IndexedDB holds the command, reservation, invoice and receipt together. Reset starts another exercise. The visible IDs belong to this device.
 - **Pilot report** opens a [recorded shift](pilot-report.json) from the [local Python service](https://github.com/SimplyHarbans/timbre-studio/tree/20ae782fafb76b42bec5f98bcff4ed4ed42d5128). The service actually exits after committing the booking. Choose any request to inspect the event trace. Duplicate an invoice, remove it or change its amount by one øre. The checker compares the entire batch. Restore the original or open your own synthetic report locally.
 - **Policy and language** are short decision exercises. The Python download includes the larger retrieval benchmark and an offline bilingual model with published error cases.

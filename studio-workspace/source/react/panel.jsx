@@ -4,9 +4,12 @@ import report from '../shared/pilot-report.json';
 import { readSnapshot, destinationIssue, rooms, slots } from '../shared/scheduling.mjs';
 import { nok } from '../shared/money.mjs';
 import { panelBridge } from '../shared/protocol.mjs';
+import { readHandoff } from '../shared/handoff.mjs';
 import '../shared/panel.css';
 
-const snapshot = readSnapshot(report);
+const desk = readHandoff(location.hash, new URLSearchParams(location.search).has('desk'));
+window.addEventListener('hashchange', () => location.reload());
+const snapshot = desk.record || desk.error ? null : readSnapshot(report);
 const embedded = window.parent !== window && new URLSearchParams(location.search).get('embedded') === '1';
 
 function Planning({ booking }) {
@@ -75,4 +78,35 @@ function BookingPanel() {
   );
 }
 
-createRoot(document.getElementById('root')).render(<BookingPanel />);
+function DeskBooking({ item }) {
+  const main = useRef(null);
+  useEffect(() => {
+    const bridge = panelBridge(main.current, () => {});
+    return () => bridge.close();
+  }, []);
+  return (
+    <main ref={main}>
+      <h1>Booking review</h1>
+      <p className="technology">React · unsigned synthetic snapshot</p>
+      {item ? <>
+        <div className="state">
+          <h2>{item.room} · {item.start}</h2>
+          <p>Approved quote · <strong>{nok(item.approvedOre)}</strong></p>
+        </div>
+        <dl>
+          <div><dt>Booking ID</dt><dd><code>{item.bookingId}</code></dd></div>
+          <div><dt>Invoice ID</dt><dd><code>{item.invoiceId}</code></dd></div>
+          <div><dt>Billing register</dt><dd>{nok(item.recordedOre)}</dd></div>
+        </dl>
+        <p className="note">{item.recordedOre === item.approvedOre
+          ? 'The register reflects the approved price.'
+          : 'The register differs from the accepted price. Reconcile it before closing the case.'}</p>
+      </> : <p role="alert">Invalid handoff. Reopen the booking from the desk.</p>}
+      {!embedded && <a href="../../desk/">Return to the desk</a>}
+    </main>
+  );
+}
+
+createRoot(document.getElementById('root')).render(
+  desk.record || desk.error ? <DeskBooking item={desk.record} /> : <BookingPanel />
+);
