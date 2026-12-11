@@ -44,3 +44,7 @@ Run `python3 live.py` from the downloaded timbre-studio directory to drive a fre
 The [routing comparison](https://simplyharbans.github.io/#routing-cost) uses the 24-message English and Norwegian challenge from [Timbre routing](https://github.com/SimplyHarbans/timbre-studio/tree/9cc794310463659ff36706b9cccfb8e71d88444a/routing). The slider changes the penalty per miss. The original recommendations and observed errors stay fixed. Run `python3 -B -m routing.review --json > /tmp/timbre-routing.json` in the studio checkout, then `ROUTING_REPORT=/tmp/timbre-routing.json node --test routing-cost.test.mjs` here to check the comparison against fresh output.
 
 The [Kotlin reviewer](https://github.com/SimplyHarbans/submission-outcomes/tree/main/kotlin-review) explains why a recovered receipt, a replayed command and the recorded booking represent just one reservation. It withholds that count when the evidence disagrees.
+
+## Would you release this change?
+
+[Compare the three recorded cases](https://simplyharbans.github.io/decision-study/). An unchanged booking matches, a one-øre difference fails both checks, and a consistent but wrong price passes reconciliation while failing independent acceptance. The [recorder](decision-study/record.py) reproduces the output with the source bundle. Run `python3 -B decision-study/test_record.py /path/to/Timbre` after extracting it.

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would you release this change? · Timbre · Harbans Singh Grewal</title>
+<meta name="description" content="Compare a booking and invoice against the approved quote. Three recorded runs show why a matching amount can still be wrong.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../main.css">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="home" href="../"><img alt="" src="../mark.svg" width="38" height="38"><span>Harbans Grewal</span></a>
+  <a href="../#timbre">← Timbre</a>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><p class="over">Timbre / Release review</p><h1>Would you release <em>this change?</em></h1></div>
+    <p>A band approved Birch at NOK 330. When the room became unavailable, they approved Cedar at NOK 540. Can a matching invoice still charge the wrong price?</p>
+  </div>
+  <fieldset>
+    <legend class="small">Compare three recorded runs · Synthetic data</legend>
+    <input type="radio" id="original" name="case" aria-controls="original-panel"><label for="original">Original</label>
+<input type="radio" id="penny" name="case" aria-controls="penny-panel"><label for="penny">Invoice +1 øre</label>
+<input type="radio" id="stale" name="case" aria-controls="stale-panel" checked><label for="stale">Both at 330</label>
+
+  <section id="original-panel" aria-label="Original">
+    <div class="evidence">
+      <div>
+        <p class="over">R-101 · Cedar · 10:00 · NOK</p>
+        <dl><div><dt>Approved</dt><dd class="">540.00</dd></div><div><dt>Booking</dt><dd class="">540.00</dd></div><div><dt>Invoice</dt><dd class="">540.00</dd></div></dl>
+        <div class="result">
+          <div><p class="small">TypeScript · Reconciliation</p>
+            <h2>Matched</h2><p>The booking and invoice agree on the customer, currency and amount.</p></div>
+          <div><p class="small">Python · Acceptance</p>
+            <h2>Passed</h2><p>All six checks pass, including the Cedar booking and its invoice.</p></div>
+        </div>
+      </div>
+      <aside><p class="over">My decision</p><h2>Advance to review</h2><p>Both checks pass for this synthetic case. I would take it to release review with the other scenarios.</p></aside>
+    </div>
+    <details><summary>Inspect both recorded outputs</summary><div class="logs"><div><p>reconcile.ts · exit 0</p><pre tabindex="0">{
+  "status": "matched",
+  "currency": "NOK",
+  "bookings": 1,
+  "invoices": 1,
+  "matched": 1,
+  "matched_minor": 54000,
+  "exceptions": []
+}</pre></div><div><p>check_pilot.py · exit 0</p><pre tabindex="0">{
+  "passed": true,
+  "batches": [
+    [
+      "consent",
+      "metrics",
+      "routing"
+    ],
+    [
+      "booking"
+    ],
+    [
+      "billing",
+      "recovery"
+    ]
+  ],
+  "checks": {
+    "consent": {
+      "status": "passed"
+    },
+    "metrics": {
+      "status": "passed"
+    },
+    "routing": {
+      "status": "passed"
+    },
+    "booking": {
+      "status": "passed"
+    },
+    "billing": {
+      "status": "passed"
+    },
+    "recovery": {
+      "status": "passed"
+    }
+  }
+}</pre></div></div></details>
+  </section>
+  <section id="penny-panel" aria-label="Invoice +1 øre">
+    <div class="evidence">
+      <div>
+        <p class="over">R-101 · Cedar · 10:00 · NOK</p>
+        <dl><div><dt>Approved</dt><dd class="">540.00</dd></div><div><dt>Booking</dt><dd class="">540.00</dd></div><div><dt>Invoice</dt><dd class="off">540.01</dd></div></dl>
+        <div class="result">
+          <div><p class="small">TypeScript · Reconciliation</p>
+            <h2>Review</h2><p>The invoice differs from the booking. The checker flags amount_mismatch.</p></div>
+          <div><p class="small">Python · Acceptance</p>
+            <h2>Failed</h2><p>Billing fails. The invoice should match the 54,000 øre booking.</p></div>
+        </div>
+      </div>
+      <aside><p class="over">My decision</p><h2>Hold the invoice</h2><p>The invoice exceeds the booking by one øre. I would correct the export and rerun both checks before billing.</p></aside>
+    </div>
+    <details><summary>Inspect both recorded outputs</summary><div class="logs"><div><p>reconcile.ts · exit 1</p><pre tabindex="0">{
+  "status": "review",
+  "currency": "NOK",
+  "bookings": 1,
+  "invoices": 1,
+  "matched": 0,
+  "matched_minor": 0,
+  "exceptions": [
+    {
+      "booking_id": "booking-3",
+      "issues": [
+        "amount_mismatch"
+      ]
+    }
+  ]
+}</pre></div><div><p>check_pilot.py · exit 1</p><pre tabindex="0">{
+  "passed": false,
+  "batches": [
+    [
+      "consent",
+      "metrics",
+      "routing"
+    ],
+    [
+      "booking"
+    ],
+    [
+      "billing",
+      "recovery"
+    ]
+  ],
+  "checks": {
+    "consent": {
+      "status": "passed"
+    },
+    "metrics": {
+      "status": "passed"
+    },
+    "routing": {
+      "status": "passed"
+    },
+    "booking": {
+      "status": "passed"
+    },
+    "billing": {
+      "status": "failed",
+      "reason": "Expected amount_minor to be 54000."
+    },
+    "recovery": {
+      "status": "passed"
+    }
+  }
+}</pre></div></div></details>
+  </section>
+  <section id="stale-panel" aria-label="Both at 330">
+    <div class="evidence">
+      <div>
+        <p class="over">R-101 · Cedar · 10:00 · NOK</p>
+        <dl><div><dt>Approved</dt><dd class="">540.00</dd></div><div><dt>Booking</dt><dd class="off">330.00</dd></div><div><dt>Invoice</dt><dd class="off">330.00</dd></div></dl>
+        <div class="result">
+          <div><p class="small">TypeScript · Reconciliation</p>
+            <h2>Matched</h2><p>The booking and invoice agree on the customer, currency and amount.</p></div>
+          <div><p class="small">Python · Acceptance</p>
+            <h2>Failed</h2><p>Booking fails. The fixture expects 54,000 øre for Cedar. Billing and recovery are blocked.</p></div>
+        </div>
+      </div>
+      <aside><p class="over">My decision</p><h2>Hold the release</h2><p>The two records agree on Birch’s old price. That would undercharge the band by NOK 210. I would trace how the booking picked up the old price and add this case to the regression suite.</p></aside>
+    </div>
+    <details><summary>Inspect both recorded outputs</summary><div class="logs"><div><p>reconcile.ts · exit 0</p><pre tabindex="0">{
+  "status": "matched",
+  "currency": "NOK",
+  "bookings": 1,
+  "invoices": 1,
+  "matched": 1,
+  "matched_minor": 33000,
+  "exceptions": []
+}</pre></div><div><p>check_pilot.py · exit 1</p><pre tabindex="0">{
+  "passed": false,
+  "batches": [
+    [
+      "consent",
+      "metrics",
+      "routing"
+    ],
+    [
+      "booking"
+    ],
+    [
+      "billing",
+      "recovery"
+    ]
+  ],
+  "checks": {
+    "consent": {
+      "status": "passed"
+    },
+    "metrics": {
+      "status": "passed"
+    },
+    "routing": {
+      "status": "passed"
+    },
+    "booking": {
+      "status": "failed",
+      "reason": "Expected amount_minor to be 54000."
+    },
+    "billing": {
+      "status": "blocked",
+      "by": [
+        "booking"
+      ]
+    },
+    "recovery": {
+      "status": "blocked",
+      "by": [
+        "booking"
+      ]
+    }
+  }
+}</pre></div></div></details>
+  </section>
+  </fieldset>
+  <div class="method">
+    <h2>Reproduce the result</h2>
+    <div><p>Each run starts with the same sample. Only the booking or invoice amount changes. The approval history and event log stay intact. The Python check uses the expected prices for this specific scenario.</p>
+    <p>Download and extract <a href="../Timbre.zip" download>Timbre.zip</a>. Save <a href="record.py" download>record.py</a> beside the extracted Timbre folder. With Python 3.11+ and Node 24, run the command below to generate the comparison. Save <a href="study.css" download>study.css</a> alongside it for styling.</p>
+    <code>python3 record.py Timbre</code>
+    <p class="versions">Acceptance · 623b252c4656<br>Invoice review · 7308b26bb112</p></div>
+  </div>
+</main>
+<footer class="wrap"><a href="../#timbre">Try the booking desk</a><a href="../#work">Enterprise work</a></footer>
+</body>
+</html>
