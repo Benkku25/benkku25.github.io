@@ -2,11 +2,13 @@
 
 Technical Lead & Solutions Architect · Oslo, Norway · 12+ years in enterprise software
 
-[Enterprise work](https://simplyharbans.github.io/#work) · [Measured results](https://simplyharbans.github.io/#results) · [Career](https://simplyharbans.github.io/#career) · [Run the studio desk](https://simplyharbans.github.io/#timbre) · [Download the runnable pilot](https://simplyharbans.github.io/Timbre.zip)
+[Enterprise work](https://simplyharbans.github.io/#work) · [Career](https://simplyharbans.github.io/#career) · [Banking outcomes](https://simplyharbans.github.io/#results) · [React and Angular workspace](https://simplyharbans.github.io/studio-workspace/) · [Run the studio desk](https://simplyharbans.github.io/#timbre) · [Download the runnable pilot](https://simplyharbans.github.io/Timbre.zip)
 
 ## Enterprise delivery
 
-I designed and use Software Delivery Intelligence, a multi-agent system for investigating defects, implementing changes and reviewing evidence. The site follows one investigation from a stale arrival time to a merged fix. It also covers my engagements at Cognizant Norge and three results from JPMorgan Chase in India.
+I designed and use Software Delivery Intelligence, a multi-agent system for investigating defects, implementing changes and reviewing evidence. The site follows one investigation from a stale arrival time to a merged fix. My client work covers Wallenius Wilhelmsen, Widerøe / Norwegian and Storebrand / SPP Technology through Cognizant Norge, followed here by my earlier work at JPMorgan Chase in India.
+
+### JPMorgan Chase · Senior Full-Stack Engineer
 
 | Work | Before | After |
 | --- | ---: | ---: |
@@ -18,6 +20,7 @@ I designed and use Software Delivery Intelligence, a multi-agent system for inve
 
 A rehearsal room was reserved, but the calendar stopped before the reply arrived. Timbre explores whether the desk can recover the original receipt without booking or invoicing twice.
 
+- **[Studio workspace](studio-workspace/README.md)** runs independently built React 19 and Angular 21 microfrontends. The shell shares one booking selection. Each panel reads the same recorded export and can operate independently.
 - **Desk** runs a small browser implementation. Advance a competing booking, approve or decline the higher price and reload after the reply is withheld. IndexedDB holds the command, reservation, invoice and receipt together. Reset starts another exercise. The visible IDs belong to this device.
 - **Pilot report** opens a [recorded shift](pilot-report.json) from the [local Python service](https://github.com/SimplyHarbans/timbre-studio/tree/20ae782fafb76b42bec5f98bcff4ed4ed42d5128). The service actually exits after committing the booking. Choose any request to inspect the event trace. Duplicate an invoice, remove it or change its amount by one øre. The checker compares the entire batch. Restore the original or open your own synthetic report locally.
 - **Policy and language** are short decision exercises. The Python download includes the larger retrieval benchmark and an offline bilingual model with published error cases.

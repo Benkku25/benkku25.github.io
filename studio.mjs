@@ -74,6 +74,7 @@ update('read');
 let active, generation=0;
 const choose=get('request'), fault=get('fault');
 function renderTrail(){
+  if(!active)return;
   const id=choose.value, queue=active.suggestions?.find(r=>r.request_id===id)?.queue;
   put('queue',queue?'Model suggestion after processing · '+queue:'No model suggestion recorded');
   const rows=history(active,id).map(([title,note,tone])=>{
@@ -86,6 +87,7 @@ function renderTrail(){
   get('trail').replaceChildren(...rows);
 }
 function reconcileCopy(){
+  if(!active)return;
   try{
     const r=inspect(active,fault.value);
     get('billbox').dataset.status=r.status;
@@ -135,12 +137,35 @@ function display(raw,source){
   get('undo').disabled=fault.disabled;
   reconcileCopy();put('load-error','');
 }
+// Invalidate every visible result synchronously, even if reading the file is slow.
+function clearReport(message=''){
+  active=undefined;
+  choose.replaceChildren();
+  choose.disabled=true;
+  get('request-menu').hidden=true;
+  get('trail').replaceChildren();
+  get('trail').hidden=true;
+  fault.value='';
+  fault.disabled=true;
+  get('undo').disabled=true;
+  for(const id of ['queue','totals','issues'])put(id,'');
+  get('billbox').dataset.status=message?'review':'loading';
+  put('billphase','Invoice reconciliation');
+  put('run-title',message?'No report loaded':'Reading report…');
+  put('report-origin',message?'Choose another file or reload the recorded example.':'');
+  put('verdict',message?'Report unavailable':'Checking records…');
+  put('load-error',message);
+}
 async function load(file){
   const run=++generation;
+  clearReport();
+  if(file && file.size>1024*1024){
+    clearReport('This file exceeds 1 MB. Choose a smaller synthetic report.');
+    return;
+  }
   try{
     let raw;
     if(file){
-      if(file.size>1024*1024)throw Error();
       raw=await file.text();
     }else{
       const response=await fetch('./pilot-report.json');
@@ -148,10 +173,12 @@ async function load(file){
       raw=await response.text();
     }
     if(run===generation)display(raw,file?'Local file.':'Recorded Python run with fixture approvals.');
-  }catch{
+  }catch(error){
     if(run!==generation)return;
-    if(!active){put('verdict','No report loaded');put('report-origin','Try reloading the recorded example.')}
-    put('load-error',(file?'Choose a valid timbre.pilot.v1 export under 1 MB.':'Could not load the sample.')+(active?' Previous report still shown.':''));
+    if(!file)clearReport('The recorded example could not be loaded. Retry or open a local report.');
+    else if(error.message==='Inconsistent recovered confirmation.'){
+      clearReport('The recovered booking and invoice status disagree. Obtain a fresh coordinator export.');
+    }else clearReport('Could not read this report. Choose a valid timbre.pilot.v1 JSON export.');
   }
 }
 choose.onchange=renderTrail;
@@ -159,7 +186,7 @@ fault.onchange=reconcileCopy;
 get('undo').onclick=()=>{fault.value='';if(active)reconcileCopy()};
 get('load').onchange=event=>{
   const file=event.target.files[0];event.target.value='';
-  if(file)load(file);
+  if(file)return load(file);
 };
 get('restore').onclick=()=>load();
 load();
