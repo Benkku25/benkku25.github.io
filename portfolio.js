@@ -64,35 +64,6 @@ for(const tab of experiments){
     el(button.dataset.section).hidden=!selected;
   }};
 }
-function show(state){
-  const options={
-    start:['Current offer','Birch · NOK 330','A quote holds no room. Confirm the price or simulate another booking.','Confirm Birch','Another band takes Birch'],
-    lost:['Offer still open','Birch · NOK 330','Another band booked Birch. See what happens when you confirm the original offer.','Confirm original offer'],
-    conflict:['Conflict','No booking made','Birch has gone. A higher price requires a new decision.','Request a new quote'],
-    next:['New offer','Cedar · NOK 540','Cedar has step-free access. The new room costs NOK 210 more.','Confirm Cedar'],
-    booked:['Confirmed','Booking T‑014','One reservation recorded. What if the connection failed before you saw this receipt?','Simulate a lost reply'],
-    unsure:['Connection interrupted','Did it go through?','The original confirmation has an identifier. Recheck that request before creating another.','Recover receipt'],
-    recovered:['Receipt recovered','Booking T‑014','Same booking ID, same price. The calendar still contains one reservation for this group.','Retry confirmation']
-  };
-  const row=options[state];
-  ['phase','offer','decision','confirm','rival'].forEach((key,i)=>set(key,row[i]||''));
-  el('rival').hidden=!row[4];
-  el('rival').onclick=()=>{set('birch','Taken · NOK 330');show('lost');el('confirm').focus()};
-  el('confirm').onclick=()=>{
-    if(state==='start'||state==='next')set(state==='next'?'cedar':'birch',state==='next'?'Yours · NOK 540':'Yours · NOK 330');
-    if(state==='recovered'){
-      set('phase','Replay confirmed');
-      set('decision','The retry returned the original receipt. There is still one reservation for this group.');
-      set('confirm','Try the other path');el('confirm').onclick=reset;return;
-    }
-    show(({start:'booked',lost:'conflict',conflict:'next',next:'booked',booked:'unsure',unsure:'recovered'})[state]);
-  };
-}
-function reset(){
-  set('birch','Available · NOK 330');set('cedar','Available · NOK 540');show('start');
-}
-el('reset').onclick=reset;
-reset();
 function entry(){
   const venue=el('venue').value,d=el('day').value;
   const rule=venue&&d<'2031-01-01'?(venue==='Pine'?['P-01',10]:d<'2030-07-01'?['H-01',15]:['H-02',30]):null;

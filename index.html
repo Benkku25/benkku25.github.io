@@ -14,6 +14,7 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="main.css">
 <script src="portfolio.js" defer></script>
+<script type="module" src="studio.mjs"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
@@ -26,8 +27,8 @@
 <div class="bio">
 <p class="over">Technical lead &amp; solutions architect</p>
 <h1 id="name">Harbans Singh<br><em>Grewal.</em></h1>
-<p class="intro">I work with customers to turn difficult operational decisions into software their teams can run. My focus is enterprise integration and applied AI.</p>
-<div class="cta"><a class="primary" href="#timbre">Try the booking demo</a><a href="#work">Explore my work</a></div>
+<p class="intro">I work alongside customers to understand where a process breaks, build the software and stay through release. My focus is forward deployed engineering, enterprise integration and applied AI.</p>
+<div class="cta"><a class="primary" href="#timbre">Run the studio desk</a><a href="#work">Explore my work</a></div>
 </div>
 <figure class="art">
 <svg id="harmonic" viewBox="0 0 550 510" role="img" aria-label="An original blue harmonic drawing made of overlapping fine curves">
@@ -59,23 +60,52 @@
 <section class="night" id="timbre">
 <div class="wrap">
 <div class="labintro">
-<div><p class="over">Independent engineering lab</p><h2>Timbre</h2></div>
-<p class="lead">Can a studio offer the right room, respect the price a musician approved and recover when the reply disappears?</p>
+<div><p class="over">Forward deployed engineering · Studio pilot</p><h2>Timbre</h2></div>
+<p class="lead">Two bands want the same room. The replacement costs NOK 210 more. The server stops just as the musician says yes.</p>
 </div>
 <div class="console">
 <div class="steps" role="group" aria-label="Choose an experiment">
-<button data-section="booking" aria-pressed="true">Reservation</button><button data-section="policy" aria-pressed="false">Policy search</button><button data-section="language" aria-pressed="false">Language</button>
+<button data-section="booking" aria-pressed="true">Desk</button><button data-section="report" aria-pressed="false">Pilot report</button><button data-section="policy" aria-pressed="false">Policy</button><button data-section="language" aria-pressed="false">Language</button>
 </div>
 <div id="booking" class="panel">
 <div>
-<h3>One room, two bands.</h3>
-<p>Four musicians need step-free access at 10:00. Juniper is cheaper, but it has stairs. Try taking Birch off the market before confirming.</p>
+<p class="small">01 &nbsp; / &nbsp; Browser exercise</p>
+<h3>Run the front desk</h3>
+<p>Four musicians need step-free access at 10:00. Let another band take Birch, then try to confirm the original quote. You decide whether to accept the higher price.</p>
 <ul id="rooms"><li>Juniper <span>Stairs · NOK 220</span></li><li>Birch <span id="birch">Available · NOK 330</span></li><li>Cedar <span id="cedar">Available · NOK 540</span></li></ul>
+<button class="reset" id="inspect">Inspect the separate Python run →</button>
 </div>
 <div class="receipt">
-<div role="status" aria-atomic="true"><span class="small" id="phase">Current offer</span><h3 id="offer">Birch · NOK 330</h3><p id="decision">A quote holds no room. Confirm the price or simulate another booking.</p></div>
-<div class="actions"><button class="primary" id="confirm">Confirm Birch</button><button class="secondary" id="rival">Another band takes Birch</button></div>
-<button id="reset" class="reset">Reset demo</button>
+<div role="status" aria-atomic="true"><span class="small" id="phase">Opening the local calendar</span><h3 id="offer">Checking the desk…</h3><p id="decision">This exercise requires browser storage.</p>
+<p class="refs" id="refs"></p></div>
+<div class="actions" id="desk-controls"></div>
+<button id="reset" class="reset" disabled>Reset local desk</button>
+</div>
+</div>
+<div id="report" class="panel" hidden>
+<div>
+<p class="small">02 &nbsp; / &nbsp; Python + SQLite</p>
+<h3 id="run-title">Inspect a recorded run</h3>
+<p id="report-origin">Loading the recorded pilot…</p>
+<label for="request">Follow a request</label><select id="request" disabled></select>
+<p id="queue"></p>
+<ol id="trail" aria-label="Request history"></ol>
+</div>
+<div class="receipt" id="billbox">
+<div role="status" aria-atomic="true"><span class="small" id="billphase">Invoice reconciliation</span>
+<h3 id="verdict">Checking records…</h3>
+<p id="totals"></p><p class="refs" id="issues"></p></div>
+<label for="fault">Change a copy of the first invoice</label>
+<select id="fault" disabled><option value="">Use original invoices</option><option value="duplicate">Add a duplicate</option><option value="amount">Increase by one øre</option><option value="missing">Remove the invoice</option></select>
+<div class="actions"><button id="undo" class="secondary">Restore invoices</button><a href="pilot-report.json" download>Save sample JSON</a></div>
+<hr>
+<h4>Inspect your own run</h4>
+<p>In the <a href="Timbre.zip" download>source download</a>, open <code>timbre-studio</code> and run</p>
+<pre>python3 pilot.py --out shift.json</pre>
+<label for="load">Choose a fictional pilot report · local only</label>
+<input id="load" type="file" accept=".json,application/json">
+<p role="alert" id="load-error"></p>
+<button id="restore" class="reset">Reload the recorded example</button>
 </div>
 </div>
 <div class="panel" id="policy" hidden>
@@ -92,17 +122,18 @@
 <div class="receipt"><span class="small">Your decision</span><h3>Quote or clarify?</h3><p id="reply" role="status">The studio needs a time, group size and access preference to choose a room.</p>
 <div class="actions"><button class="primary" id="clarify">Ask about access</button><button class="secondary" id="assume">Offer a room</button></div></div>
 </div>
-<p class="disclaimer">Illustrative browser simulation with fictional data. All choices reset on reload. No real bookings or live model calls.</p>
+<p class="disclaimer">The desk saves fictional bookings on this device until reset. The pilot report comes from a separate Python service run. Files you open stay in this tab. No real reservations, payments or live AI calls.</p>
 </div>
 <div class="evidence">
-<div><h3>Recovery after a restart</h3><p>In the downloadable Python implementation, SQLite stores a booking and its receipt together. Tests exercise competing requests, a lost response and retries after a restart.</p></div>
-<div><h3>One question still fails</h3><p>Adding date and venue rules and withholding uncertain answers raised correct decisions from 7 to 17 on 18 authored examples. Both versions missed “bike” versus “bicycle”. Try your own questions.</p></div>
+<div><h3>Can the band trust the receipt?</h3><p>The Python service stops after committing a reservation, before sending the reply. The desk restarts the service, looks up the receipt and retries the same request. The invoice register must still record the charge only once.</p></div>
+<div><h3>Where does the classifier fail?</h3><p>An offline model routed 29 of 36 synthetic English and Norwegian messages correctly. Four requests that needed staff went to booking, including a duplicate charge. The model runs after the shift so its mistakes cannot change a reservation.</p></div>
 </div>
 <div class="download">
 <a class="primary" href="https://github.com/SimplyHarbans/timbre-studio">View Timbre on GitHub</a>
-<a href="Timbre.zip" download>Download source</a>
-<span>Python 3.11+ · 16 bilingual prompts and a grader</span>
+<a href="Timbre.zip" download>Download pilot and checks</a>
+<span>Python 3.11+ · Node 24 for the independent billing check</span>
 </div>
+<p class="related">Follow the <a href="https://github.com/SimplyHarbans/timbre-studio/blob/main/PILOT.md">operator guide</a>, review the <a href="https://github.com/SimplyHarbans/timbre-studio/tree/main/routing">model errors</a> or inspect the <a href="https://github.com/SimplyHarbans/Angular2-/blob/main/reconcile.ts">TypeScript invoice check</a> used here.</p>
 <p class="related">Two more studio projects explore how a coordinator can <a href="https://github.com/SimplyHarbans/reactjs-">resolve a clash in React</a> and how <a href="https://github.com/SimplyHarbans/SpringSecurity-">Spring Security checks a second person’s approval</a> before a booking moves.</p>
 </div>
 </section>
