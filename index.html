@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fafaf7">
+<title>Harbans Singh Grewal · Software architecture and applied AI</title>
+<link rel="canonical" href="https://simplyharbans.github.io/">
+<meta property="og:url" content="https://simplyharbans.github.io/">
+<meta property="og:title" content="Harbans Singh Grewal | Software architecture and applied AI">
+<meta property="og:description" content="Selected engineering work and an interactive rehearsal studio demo from Oslo.">
+<meta property="og:type" content="website">
+<meta name="description" content="Oslo-based technical lead, solutions architect and musician. Explore my enterprise work and try Timbre, a booking reliability lab.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="main.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<header class="wrap">
+<a class="home" href="#main"><img alt="" src="mark.svg" width="36" height="36">Harbans Grewal</a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#timbre">Timbre</a><a href="#sound">Music</a><a class="gh" href="https://github.com/SimplyHarbans">GitHub</a></nav>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="name">
+<div class="bio">
+<p class="over">Technical lead &amp; solutions architect</p>
+<h1 id="name">Harbans Singh<br><em>Grewal.</em></h1>
+<p class="intro">I work with customers to turn difficult operational decisions into software their teams can run. My focus is enterprise integration and applied AI.</p>
+<div class="cta"><a class="primary" href="#timbre">Try the booking demo</a><a href="#work">Explore my work</a></div>
+</div>
+<figure class="art">
+<svg id="harmonic" viewBox="0 0 550 510" role="img" aria-label="An original blue harmonic drawing made of overlapping fine curves">
+<g transform="translate(275 255)"><g id="traces"></g></g>
+</svg>
+<figcaption><button type="button" class="listen" id="toggle" aria-pressed="false"><span aria-hidden="true" class="play"></span><span id="playtext">Play sound</span></button><span id="tone" aria-live="polite">A study in D minor · 12 sec</span></figcaption>
+</figure>
+</section>
+<div class="facts wrap">
+<div><span class="small">Location</span><strong>Oslo, Norway · Open to travel</strong></div>
+<div><span class="small">Experience</span><strong>12+ years in software engineering</strong></div>
+<div><span class="small">Core tools</span><strong>Java, Python, TypeScript, Azure &amp; AWS</strong></div>
+</div>
+<section class="wrap chapter" id="work">
+<div class="aside"><p class="over">Selected work</p><p class="muted">Logistics, aviation, insurance and banking</p></div>
+<div>
+<h2>When is a change ready to ship?</h2>
+<p class="lead">I built and use Software Delivery Intelligence to help me investigate defects and evaluate changes in enterprise software.</p>
+<p>As technical lead, I work with planners, product owners and engineers from the first conversation through release. AI helps with investigation and implementation. I decide what evidence is sufficient and bring unresolved business decisions to the people who own them.</p>
+<div class="stories">
+<details open><summary>Logistics <span>A stale arrival time</span></summary><p>The source data was correct, yet the last record in a batch showed an old value. I directed an AI-assisted investigation that reproduced a timing issue between a pending write and a database read. I reviewed a test that failed before the change and passed afterwards, checked the database comparison and raised the pull request. The team merged the fix.</p></details>
+<details><summary>Planning <span>Defining availability</span></summary><p>I led the work to define a shared forecast with planners and engineers. We found a rule that could count equipment before it was available. I took that decision back to the business owners, who needed to agree on the definition before we encoded it.</p></details>
+<details><summary>Aviation <span>Modernising airline middleware</span></summary><p>I led a Java 8 to 21 and Spring Boot 2 to 3 migration across airline middleware. It involved identity, data access and release engineering as well as code. I introduced reusable delivery pipelines and helped the team connect tests to traces across services.</p></details>
+<details><summary>Insurance <span>Bridging messaging platforms</span></summary><p>I built a Java relay between IBM MQ and Azure Service Bus and the pipeline that deployed it. I also wrote a Python utility that transferred build artifacts in dependency order so independent uploads could proceed in parallel.</p></details>
+<details><summary>Banking <span>Coordinating six teams</span></summary><p>I secured support from architecture, operations and finance for an infrastructure upgrade and coordinated the migration across six teams. Deployment time fell from 45 minutes to 10.</p></details>
+</div>
+</div>
+</section>
+<section class="night" id="timbre">
+<div class="wrap">
+<div class="labintro">
+<div><p class="over">Independent engineering lab</p><h2>Timbre</h2></div>
+<p class="lead">Can a studio offer the right room, respect the price a musician approved and recover when the reply disappears?</p>
+</div>
+<div class="console">
+<div class="steps" role="group" aria-label="Choose an experiment">
+<button data-section="booking" aria-pressed="true">Reservation</button><button data-section="policy" aria-pressed="false">Policy search</button><button data-section="language" aria-pressed="false">Language</button>
+</div>
+<div id="booking" class="panel">
+<div>
+<h3>One room, two bands.</h3>
+<p>Four musicians need step-free access at 10:00. Juniper is cheaper, but it has stairs. Try taking Birch off the market before confirming.</p>
+<ul id="rooms"><li>Juniper <span>Stairs · NOK 220</span></li><li>Birch <span id="birch">Available · NOK 330</span></li><li>Cedar <span id="cedar">Available · NOK 540</span></li></ul>
+</div>
+<div class="receipt">
+<div role="status" aria-atomic="true"><span class="small" id="phase">Current offer</span><h3 id="offer">Birch · NOK 330</h3><p id="decision">A quote holds no room. Confirm the price or simulate another booking.</p></div>
+<div class="actions"><button class="primary" id="confirm">Confirm Birch</button><button class="secondary" id="rival">Another band takes Birch</button></div>
+<button id="reset" class="reset">Reset demo</button>
+</div>
+</div>
+<div class="panel" id="policy" hidden>
+<div>
+<h3>When do doors open?</h3>
+<p>Harbor changed its policy in July. Pine has its own rule. What happens when the date falls outside the available evidence?</p>
+<label for="venue">Venue</label><select id="venue"><option>Harbor</option><option>Pine</option><option value="">Unspecified</option></select>
+<label for="day">Visit date</label><select id="day"><option value="2030-06-30">30 June 2030</option><option value="2030-07-01" selected>1 July 2030</option><option value="2031-01-01">1 January 2031</option></select>
+</div>
+<div class="receipt" role="status"><span class="small" id="rule"></span><h3 id="answer"></h3><p id="basis"></p></div>
+</div>
+<div class="panel" id="language" hidden>
+<div><h3>Is the request complete?</h3><p id="ask" lang="no">“Har dere et øvingsrom kl. 13 for fem personer?”</p><div class="actions"><button class="secondary" id="translate">Show in English</button></div></div>
+<div class="receipt"><span class="small">Your decision</span><h3>Quote or clarify?</h3><p id="reply" role="status">The studio needs a time, group size and access preference to choose a room.</p>
+<div class="actions"><button class="primary" id="clarify">Ask about access</button><button class="secondary" id="assume">Offer a room</button></div></div>
+</div>
+<p class="disclaimer">Illustrative browser simulation with fictional data. All choices reset on reload. No real bookings or live model calls.</p>
+</div>
+<div class="evidence">
+<div><h3>Recovery after a restart</h3><p>In the downloadable Python implementation, SQLite stores a booking and its receipt together. Tests exercise competing requests, a lost response and retries after a restart.</p></div>
+<div><h3>One question still fails</h3><p>Adding date and venue rules and withholding uncertain answers raised correct decisions from 7 to 17 on 18 authored examples. Both versions missed “bike” versus “bicycle”. Try your own questions.</p></div>
+</div>
+<div class="download">
+<a class="primary" href="https://github.com/SimplyHarbans/timbre-studio">View Timbre on GitHub</a>
+<a href="Timbre.zip" download>Download source</a>
+<span>Python 3.11+ · 16 bilingual prompts and a grader</span>
+</div>
+<p class="related">Two more studio projects explore how a coordinator can <a href="https://github.com/SimplyHarbans/reactjs-">resolve a clash in React</a> and how <a href="https://github.com/SimplyHarbans/SpringSecurity-">Spring Security checks a second person’s approval</a> before a booking moves.</p>
+</div>
+</section>
+<section class="wrap chapter" id="sound">
+<div class="aside"><p class="over">Music</p></div><div><h2>The Arc of Remembering</h2><p class="lead">I play handpan and tongue drums. In my contemplative music I’m interested in the space after a note, when the overtones are still audible and the next sound could wait.</p>
+<p>The study at the top of this page is a small experiment in that idea. Your browser synthesises the notes as you listen.</p><div class="cta"><a href="#main">Return to the sound study</a></div></div>
+</section>
+</main>
+<footer class="wrap"><strong>Harbans Singh Grewal</strong><a href="https://github.com/SimplyHarbans">github.com/SimplyHarbans</a></footer>
+</body>
+</html>
