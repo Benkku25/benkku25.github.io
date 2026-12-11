@@ -64,13 +64,13 @@ function BookingPanel() {
           <dl>
             <div><dt>Booked room</dt><dd>{booking.room}</dd></div>
             <div><dt>Start</dt><dd>{booking.slot}</dd></div>
-            <div><dt>Approved price</dt><dd>{nok(booking.amount_minor)}</dd></div>
+            <div><dt>Recorded amount</dt><dd>{nok(booking.amount_minor)}</dd></div>
             <div><dt>Booking ID</dt><dd><code>{booking.booking_id}</code></dd></div>
           </dl>
         ) : <p className="prompt">Select a booking to read its recorded terms and pass it to the invoice panel.</p>}
       </div>
       {booking && <Planning key={id} booking={booking} />}
-      <p className="note">Changes here never move a reservation or transfer approval.</p>
+      <p className="note">Planning drafts stay separate from the recorded booking. Customer approval requires separate evidence.</p>
     </main>
   );
 }
